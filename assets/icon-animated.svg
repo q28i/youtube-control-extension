@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none">
+  <rect x="4" y="4" width="88" height="88" rx="20" fill="#0d0d11" stroke="#27272f" stroke-width="2"/>
+  <rect x="14" y="20" width="68" height="44" rx="10" fill="#16161d" stroke="#2e2e38" stroke-width="1.5"/>
+
+  <!-- Play triangle (YouTube Red) -->
+  <polygon points="41,34 41,50 56,42" fill="#ff1e42">
+    <animate attributeName="opacity" values="1;0.72;1" dur="2.6s" repeatCount="indefinite"/>
+  </polygon>
+
+  <!-- Scrubber track -->
+  <rect x="20" y="72" width="56" height="5" rx="2.5" fill="#23232c"/>
+  <rect x="20" y="72" width="18" height="5" rx="2.5" fill="#ff1e42">
+    <animate attributeName="width" values="14;48;14" dur="3.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>
+  </rect>
+
+  <!-- Animated download arrow -->
+  <g transform="translate(68, 16)">
+    <circle cx="0" cy="0" r="11" fill="#ff1e42"/>
+    <path d="M0 -4.5 V3.5 M-3.5 0.5 L0 4 L3.5 0.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="translate" values="0,-1.5;0,1.5;0,-1.5" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>
