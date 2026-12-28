@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" fill="none">
+  <!-- Matte dark frame -->
+  <rect width="1200" height="340" rx="14" fill="#09090d" stroke="#22222a" stroke-width="1.5"/>
+
+  <!-- Step 1: Click Player Download Button -->
+  <g transform="translate(36, 36)">
+    <rect width="252" height="268" rx="10" fill="#111116" stroke="#27272f"/>
+    <text x="16" y="28" fill="#71717a" font-family="ui-monospace, monospace" font-size="11">01 · TRIGGER</text>
+    <text x="16" y="50" fill="#f4f4f5" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">Click Player Button</text>
+
+    <!-- Mini video player -->
+    <rect x="16" y="70" width="220" height="128" rx="8" fill="#18181f" stroke="#2e2e38"/>
+    <polygon points="116,120 116,144 138,132" fill="#3f3f46"/>
+    <!-- Player bar -->
+    <rect x="24" y="176" width="204" height="4" rx="2" fill="#27272f"/>
+    <rect x="24" y="176" width="84" height="4" rx="2" fill="#ff1e42"/>
+
+    <!-- Download pill button on player -->
+    <rect x="184" y="80" width="42" height="22" rx="6" fill="#ff1e42">
+      <animate attributeName="opacity" values="0.85;1;0.85" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <path d="M205 86 V94 M201 91 L205 95 L209 91" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Animated cursor clicking -->
+    <g>
+      <polygon points="0,0 0,14 4,11 7,17 9,16 6,10 11,10" fill="#ffffff" stroke="#09090d" stroke-width="1"/>
+      <animateMotion path="M 160 150 L 205 95 L 205 95 L 160 150" dur="4s" repeatCount="indefinite"/>
+    </g>
+
+    <text x="16" y="226" fill="#a1a1aa" font-family="-apple-system, sans-serif" font-size="12">Probes live formats via</text>
+    <text x="16" y="244" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="11">yt-dlp -J</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M298 170 H322" stroke="#3f3f46" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="320,165 328,170 320,175" fill="#52525b"/>
+
+  <!-- Step 2: Choose Video Quality -->
+  <g transform="translate(334, 36)">
+    <rect width="252" height="268" rx="10" fill="#111116" stroke="#27272f"/>
+    <text x="16" y="28" fill="#71717a" font-family="ui-monospace, monospace" font-size="11">02 · QUALITY</text>
+    <text x="16" y="50" fill="#f4f4f5" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">Select Format &amp; FPS</text>
+
+    <!-- Quality options -->
+    <rect x="16" y="72" width="220" height="34" rx="7" fill="#16161d" stroke="#27272f"/>
+    <text x="28" y="93" fill="#a1a1aa" font-family="-apple-system, sans-serif" font-size="12">Best · Auto</text>
+
+    <!-- Highlighted 1080p row -->
+    <rect x="16" y="114" width="220" height="36" rx="7" fill="#1b1216" stroke="#ff1e42" stroke-width="1.4">
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="30" cy="132" r="4" fill="#ff1e42"/>
+    <text x="42" y="136" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">1080p · 60fps · MP4</text>
+
+    <rect x="16" y="158" width="220" height="34" rx="7" fill="#16161d" stroke="#27272f"/>
+    <text x="28" y="179" fill="#a1a1aa" font-family="-apple-system, sans-serif" font-size="12">720p · 60fps · MP4</text>
+
+    <text x="16" y="226" fill="#a1a1aa" font-family="-apple-system, sans-serif" font-size="12">Real resolutions, codecs</text>
+    <text x="16" y="244" fill="#a1a1aa" font-family="-apple-system, sans-serif" font-size="12">&amp; estimated file sizes.</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M596 170 H620" stroke="#3f3f46" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="618,165 626,170 618,175" fill="#52525b"/>
+
+  <!-- Step 3: Choose Save Destination -->
+  <g transform="translate(632, 36)">
+    <rect width="252" height="268" rx="10" fill="#111116" stroke="#27272f"/>
+    <text x="16" y="28" fill="#71717a" font-family="ui-monospace, monospace" font-size="11">03 · DESTINATION</text>
+    <text x="16" y="50" fill="#f4f4f5" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">Where to Save</text>
+
+    <!-- Native Save As mini dialog -->
+    <rect x="16" y="72" width="220" height="120" rx="8" fill="#18181f" stroke="#2e2e38"/>
+    <rect x="16" y="72" width="220" height="24" rx="8" fill="#20202a"/>
+    <text x="26" y="88" fill="#d4d4d8" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">Save As</text>
+
+    <rect x="26" y="108" width="200" height="24" rx="5" fill="#111116" stroke="#27272f"/>
+    <text x="34" y="124" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="10">Downloads/YouTube/...</text>
+
+    <rect x="154" y="152" width="72" height="24" rx="5" fill="#ff1e42">
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <text x="190" y="168" text-anchor="middle" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">Save</text>
+
+    <text x="16" y="226" fill="#a1a1aa" font-family="-apple-system, sans-serif" font-size="12">Uses native browser</text>
+    <text x="16" y="244" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="11">chrome.downloads</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M894 170 H918" stroke="#3f3f46" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="916,165 924,170 916,175" fill="#52525b"/>
+
+  <!-- Step 4: Click Download & Native Progress -->
+  <g transform="translate(930, 36)">
+    <rect width="234" height="268" rx="10" fill="#111116" stroke="#27272f"/>
+    <text x="16" y="28" fill="#71717a" font-family="ui-monospace, monospace" font-size="11">04 · DOWNLOAD</text>
+    <text x="16" y="50" fill="#f4f4f5" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">Native Delivery</text>
+
+    <!-- Download button -->
+    <rect x="16" y="74" width="202" height="36" rx="8" fill="#ff1e42">
+      <animate attributeName="opacity" values="1;0.82;1" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <text x="117" y="96" text-anchor="middle" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">Download 1080p · MP4</text>
+
+    <!-- Progress bar -->
+    <rect x="16" y="132" width="202" height="8" rx="4" fill="#1e1e26"/>
+    <rect x="16" y="132" width="40" height="8" rx="4" fill="#4ade80">
+      <animate attributeName="width" values="20;202;20" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>
+    </rect>
+
+    <!-- Ctrl+J badge -->
+    <rect x="16" y="156" width="126" height="24" rx="6" fill="#132a1c" stroke="#1f4d32"/>
+    <text x="79" y="172" text-anchor="middle" fill="#4ade80" font-family="ui-monospace, monospace" font-size="11">Saved in Ctrl+J</text>
+
+    <text x="16" y="226" fill="#a1a1aa" font-family="-apple-system, sans-serif" font-size="12">Appears in browser</text>
+    <text x="16" y="244" fill="#a1a1aa" font-family="-apple-system, sans-serif" font-size="12">download manager.</text>
+  </g>
+</svg>
