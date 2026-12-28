@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/workflow-motion.svg" alt="YouTube Control Download Flow" width="100%" />
+  <a href="./assets/demo-workflow.mp4">Watch 1080p 60fps Master MP4</a> · Rendered with <a href="./promo-video/index.html">HyperFrames</a>
 </p>
 
 ## What It Does

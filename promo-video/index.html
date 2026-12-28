@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #09090d;
+        --surface: #111116;
+        --surface-2: #18181f;
+        --border: #27272f;
+        --ink: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #ff1e42;
+        --green: #4ade80;
+        --font-display: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: radial-gradient(1200px 700px at 50% 45%, #13131b 0%, #09090d 72%);
+      }
+
+      /* Scene 1: Intro Lockup */
+      #intro-layer {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        z-index: 10;
+      }
+      .intro-rule {
+        width: 64px;
+        height: 4px;
+        border-radius: 2px;
+        background: var(--accent);
+      }
+      .intro-title {
+        font-size: 72px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+      .intro-sub {
+        font-family: var(--font-mono);
+        font-size: 28px;
+        color: var(--muted);
+        letter-spacing: 0.02em;
+      }
+
+      /* Stage Container (Camera Plane) */
+      #camera-stage {
+        position: absolute;
+        top: 90px;
+        left: 140px;
+        width: 1640px;
+        height: 900px;
+        border-radius: 24px;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.65);
+        overflow: hidden;
+        opacity: 0;
+      }
+
+      /* Top Chrome Bar */
+      .chrome-bar {
+        height: 64px;
+        padding: 0 28px;
+        border-bottom: 1px solid var(--border);
+        background: #0d0d12;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .chrome-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .dot { width: 12px; height: 12px; border-radius: 50%; background: #27272f; }
+      .url-pill {
+        margin-left: 16px;
+        padding: 8px 18px;
+        border-radius: 8px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        font-family: var(--font-mono);
+        font-size: 16px;
+        color: var(--muted);
+      }
+      .ext-badge {
+        padding: 8px 16px;
+        border-radius: 8px;
+        background: #1b1216;
+        border: 1px solid rgba(255, 30, 66, 0.4);
+        color: #fca5a5;
+        font-family: var(--font-mono);
+        font-size: 15px;
+      }
+
+      /* Scene 2: Player Context */
+      #player-scene {
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 40px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .video-canvas {
+        position: relative;
+        flex: 1;
+        border-radius: 18px;
+        background: linear-gradient(145deg, #16161f 0%, #0f0f15 100%);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .play-center {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .play-tri {
+        margin-left: 6px;
+        width: 0;
+        height: 0;
+        border-left: 30px solid #e4e4e7;
+        border-top: 18px solid transparent;
+        border-bottom: 18px solid transparent;
+      }
+      .yt-dl-btn {
+        position: absolute;
+        top: 28px;
+        right: 28px;
+        padding: 14px 26px;
+        border-radius: 12px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 22px;
+        font-weight: 600;
+        box-shadow: 0 8px 24px rgba(255, 30, 66, 0.35);
+      }
+      .player-bar {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .scrubber-track {
+        height: 8px;
+        border-radius: 999px;
+        background: #23232c;
+        overflow: hidden;
+      }
+      .scrubber-fill {
+        width: 22%;
+        height: 100%;
+        background: var(--accent);
+      }
+      .video-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .video-sub {
+        font-family: var(--font-mono);
+        font-size: 16px;
+        color: var(--muted);
+      }
+
+      /* Scene 4-5: Download Configuration Dialog */
+      #dialog-card {
+        position: absolute;
+        top: 108px;
+        left: 50%;
+        margin-left: -430px;
+        width: 860px;
+        border-radius: 22px;
+        background: #13131a;
+        border: 1.5px solid #2e2e38;
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78);
+        padding: 36px;
+        opacity: 0;
+        z-index: 20;
+      }
+      .dlg-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+      .dlg-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .dlg-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .dlg-title {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .host-badge {
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: #132a1c;
+        border: 1px solid #1f4d32;
+        color: var(--green);
+        font-family: var(--font-mono);
+        font-size: 16px;
+      }
+      .mode-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .mode-tab {
+        padding: 10px 20px;
+        border-radius: 10px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        font-size: 18px;
+        color: var(--muted);
+      }
+      .mode-tab.active {
+        background: #1b1216;
+        border-color: var(--accent);
+        color: #ffffff;
+        font-weight: 600;
+      }
+      .q-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 22px;
+        border-radius: 12px;
+        background: var(--surface-2);
+        border: 1.5px solid var(--border);
+        margin-bottom: 12px;
+        font-size: 22px;
+      }
+      .dest-row {
+        margin-top: 16px;
+        padding: 16px 20px;
+        border-radius: 12px;
+        background: var(--ground);
+        border: 1px solid var(--border);
+        font-family: var(--font-mono);
+        font-size: 17px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+      }
+      .dl-cta {
+        margin-top: 22px;
+        width: 100%;
+        padding: 20px;
+        border-radius: 12px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 24px;
+        font-weight: 700;
+        text-align: center;
+      }
+      .progress-wrap {
+        margin-top: 20px;
+        height: 12px;
+        border-radius: 999px;
+        background: #23232c;
+        overflow: hidden;
+        opacity: 0;
+      }
+      .progress-fill {
+        width: 0%;
+        height: 100%;
+        background: var(--green);
+      }
+      .status-row {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        opacity: 0;
+      }
+      .saved-badge {
+        padding: 10px 18px;
+        border-radius: 10px;
+        background: #132a1c;
+        border: 1px solid #1f4d32;
+        color: var(--green);
+        font-family: var(--font-mono);
+        font-size: 18px;
+      }
+      .speed-meta {
+        font-family: var(--font-mono);
+        font-size: 17px;
+        color: var(--muted);
+      }
+
+      /* Scene 6: Closing Lockup */
+      #closing-layer {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        opacity: 0;
+        z-index: 30;
+      }
+
+      /* Cursor */
+      #cursor {
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        border-radius: 50% 50% 50% 0;
+        background: #ffffff;
+        border: 3px solid #09090d;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+        z-index: 50;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1920" data-height="1080">
+      <!-- Scene 1: Intro -->
+      <div id="intro-layer" class="clip" data-start="0" data-duration="16">
+        <div class="intro-rule" id="intro-rule"></div>
+        <div class="intro-title" id="intro-title">YouTube Control &amp; Downloader</div>
+        <div class="intro-sub" id="intro-sub">MV3 · yt-dlp Formats · chrome.downloads</div>
+      </div>
+
+      <!-- Scenes 2-5: Stage -->
+      <div id="camera-stage" class="clip" data-start="0" data-duration="16">
+        <div class="chrome-bar">
+          <div class="chrome-left">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="url-pill">youtube.com/watch?v=PHFyaHtxY3g</div>
+          </div>
+          <div class="ext-badge">YouTubeControl v1.1.0</div>
+        </div>
+
+        <div id="player-scene">
+          <div class="video-canvas">
+            <div class="play-center"><div class="play-tri"></div></div>
+            <div class="yt-dl-btn" id="yt-btn">↓ Download</div>
+          </div>
+          <div class="player-bar">
+            <div class="scrubber-track"><div class="scrubber-fill" id="scrubber-fill"></div></div>
+            <div class="video-meta">
+              <span>Testing an AI Trading Bot</span>
+              <span class="video-sub">Cosmo Trading · 03:59</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="dialog-card">
+          <div class="dlg-head">
+            <div class="dlg-brand">
+              <div class="dlg-dot"></div>
+              <div class="dlg-title">Download configuration</div>
+            </div>
+            <div class="host-badge">Host ready</div>
+          </div>
+          <div class="mode-tabs">
+            <div class="mode-tab active">Video</div>
+            <div class="mode-tab">Audio only</div>
+          </div>
+          <div class="q-row" id="q-best"><span>Best · Auto</span><span style="color:#a1a1aa">Highest available</span></div>
+          <div class="q-row" id="q-1080"><span>1080p · 60fps · MP4</span><span style="color:#fca5a5">Full HD</span></div>
+          <div class="q-row" id="q-720"><span>720p · 60fps · MP4</span><span style="color:#a1a1aa">HD</span></div>
+          <div class="dest-row"><span>Destination</span><span>Ask where to save (Ctrl+J)</span></div>
+          <div class="dl-cta" id="dl-cta">Download 1080p · MP4</div>
+          <div class="progress-wrap" id="prog-wrap"><div class="progress-fill" id="prog-fill"></div></div>
+          <div class="status-row" id="status-row">
+            <div class="saved-badge">✓ Saved in Ctrl+J</div>
+            <div class="speed-meta">42.8 MB · 100%</div>
+          </div>
+        </div>
+
+        <div id="cursor"></div>
+      </div>
+
+      <!-- Scene 6: Closing -->
+      <div id="closing-layer" class="clip" data-start="0" data-duration="16">
+        <div class="intro-rule"></div>
+        <div class="intro-title">YouTube Control &amp; Downloader</div>
+        <div class="intro-sub">100% Local · No Telemetry · Open Source</div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const stageRect = document.querySelector("#camera-stage").getBoundingClientRect();
+      const centerOf = (sel) => {
+        const r = document.querySelector(sel).getBoundingClientRect();
+        return {
+          left: r.left - stageRect.left + r.width / 2,
+          top: r.top - stageRect.top + r.height / 2,
+        };
+      };
+
+      const btnPos = centerOf("#yt-btn");
+      const q1080Pos = centerOf("#q-1080");
+      const ctaPos = centerOf("#dl-cta");
+
+      gsap.set("#cursor", { left: stageRect.width * 0.52, top: stageRect.height * 0.62 });
+
+      // Scene 1 (0.0 - 2.2s): Intro reveal -> exit
+      tl.fromTo("#intro-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.1)
+        .fromTo("#intro-title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.25)
+        .fromTo("#intro-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.45)
+        .to("#intro-layer", { opacity: 0, y: -20, duration: 0.45, ease: "power2.in" }, 1.8)
+
+      // Scene 2 (2.1 - 4.8s): Stage enters + scrubber advances
+        .fromTo("#camera-stage", { opacity: 0, scale: 0.94, y: 28 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "power4.out" }, 2.1)
+        .to("#scrubber-fill", { width: "44%", duration: 2.5, ease: "none" }, 2.3)
+
+      // Scene 3 (4.2 - 6.8s): Cursor glides to Download button and clicks
+        .to("#cursor", { opacity: 1, duration: 0.25 }, 4.2)
+        .to("#cursor", { left: btnPos.left, top: btnPos.top, duration: 1.1, ease: "power3.inOut" }, 4.4)
+        .to("#yt-btn", { scale: 0.93, duration: 0.12, yoyo: true, repeat: 1 }, 5.65)
+        .to("#player-scene", { opacity: 0.22, scale: 0.97, duration: 0.5, ease: "power2.out" }, 6.0)
+
+      // Scene 4 (6.3 - 10.4s): Dialog springs in, cursor selects 1080p
+        .fromTo("#dialog-card", { opacity: 0, y: 36, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.2)" }, 6.3)
+        .to("#cursor", { left: q1080Pos.left, top: q1080Pos.top, duration: 0.95, ease: "power3.inOut" }, 7.2)
+        .to("#q-1080", { borderColor: "#ff1e42", backgroundColor: "#1b1216", duration: 0.22 }, 8.25)
+
+      // Scene 5 (9.0 - 13.8s): Cursor clicks Download CTA -> progress -> Saved in Ctrl+J
+        .to("#cursor", { left: ctaPos.left, top: ctaPos.top, duration: 0.9, ease: "power3.inOut" }, 9.0)
+        .to("#dl-cta", { scale: 0.97, duration: 0.12, yoyo: true, repeat: 1 }, 10.05)
+        .to("#cursor", { opacity: 0, duration: 0.25 }, 10.4)
+        .to("#prog-wrap", { opacity: 1, duration: 0.25 }, 10.5)
+        .to("#prog-fill", { width: "100%", duration: 2.2, ease: "power2.inOut" }, 10.8)
+        .to("#status-row", { opacity: 1, duration: 0.35, ease: "power2.out" }, 13.1)
+
+      // Scene 6 (13.8 - 16.0s): Stage exits -> Closing lockup
+        .to("#camera-stage", { opacity: 0, scale: 0.96, duration: 0.5, ease: "power2.in" }, 13.9)
+        .fromTo("#closing-layer", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" }, 14.3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
