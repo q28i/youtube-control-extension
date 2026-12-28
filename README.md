@@ -12,11 +12,11 @@
 
 ## Download Flow
 
+https://github.com/q28i/youtube-control-extension/raw/master/assets/demo-workflow.mp4
+
 <p align="center">
   <img src="./assets/workflow-motion.svg" alt="YouTube Control Download Flow" width="100%" />
 </p>
-
-> **12s Motion Demo:** [Watch `demo-workflow.mp4`](./assets/demo-workflow.mp4) (rendered with HyperFrames at `1920×1080 @ 30fps`).
 
 ## What It Does
 
