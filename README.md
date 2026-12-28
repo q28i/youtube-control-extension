@@ -16,6 +16,8 @@
   <img src="./assets/workflow-motion.svg" alt="YouTube Control Download Flow" width="100%" />
 </p>
 
+> **12s Motion Demo:** [Watch `demo-workflow.mp4`](./assets/demo-workflow.mp4) (rendered with HyperFrames at `1920×1080 @ 30fps`).
+
 ## What It Does
 
 - **In-Page Download Configurator**: Clicking the player download button probes actual available formats via `yt-dlp -J` (resolutions from 144p up to 8K, FPS, HDR, codecs, and file sizes) before starting any download.
