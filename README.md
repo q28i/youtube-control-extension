@@ -12,7 +12,9 @@
 
 ## Download Flow
 
-https://github.com/q28i/youtube-control-extension/raw/master/assets/demo-workflow.mp4
+<p align="center">
+  <img src="./assets/demo-workflow.webp" alt="YouTube Control Download Demo" width="100%" />
+</p>
 
 <p align="center">
   <img src="./assets/workflow-motion.svg" alt="YouTube Control Download Flow" width="100%" />
