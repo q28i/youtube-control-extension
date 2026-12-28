@@ -1,0 +1,391 @@
+@font-face {
+  font-display: swap;
+  font-family: "Reels Pixel";
+  font-style: normal;
+  font-weight: 400;
+  src: url("fonts/Tiny5-Regular.ttf") format("truetype");
+}
+
+.yt-hud-container,
+.yt-hud-container * {
+  box-sizing: border-box;
+}
+
+.yt-control-pill {
+  align-items: center;
+  background: rgba(15, 15, 17, 0.84);
+  backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  display: inline-flex;
+  gap: 6px;
+  opacity: 0;
+  padding: 5px 6px;
+  pointer-events: auto;
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  transform: translateY(-4px) scale(0.96);
+  transition: opacity 150ms ease, transform 180ms cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+.yt-control-pill[data-hovered="true"],
+.yt-control-pill:hover,
+.yt-control-pill:focus-within,
+.yt-control-pill:not([data-download-state="idle"]) {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.yt-mode-pill,
+.yt-download-btn {
+  align-items: center;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 26px;
+  justify-content: center;
+  padding: 0;
+  pointer-events: auto;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.yt-mode-pill {
+  font-family: "Reels Pixel", monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 0 7px;
+}
+
+.yt-download-btn {
+  width: 26px;
+}
+
+.yt-mode-pill:hover,
+.yt-download-btn:hover:not(:disabled) {
+  background: rgba(255, 0, 51, 0.25);
+  border-color: rgba(255, 0, 51, 0.65);
+  color: #ffffff;
+}
+
+.yt-download-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.yt-download-btn[data-download-state="success"] {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(52, 211, 153, 0.6);
+  color: rgb(167, 243, 208);
+}
+
+.yt-download-btn[data-download-state="error"] {
+  background: rgba(244, 63, 94, 0.24);
+  border-color: rgba(251, 113, 133, 0.6);
+  color: rgb(254, 205, 211);
+}
+
+.yt-download-icon {
+  height: 14px;
+  pointer-events: none;
+  width: 14px;
+}
+
+.yt-download-icon.is-spinning {
+  animation: yt-spin 0.85s linear infinite;
+}
+
+@keyframes yt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.yt-dlg-backdrop {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  pointer-events: auto;
+  position: fixed;
+  z-index: 2147483647;
+}
+
+.yt-dlg-card {
+  background: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  color: #f4f4f5;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif;
+  gap: 10px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 14px;
+  width: 390px;
+}
+
+.yt-dlg-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.yt-dlg-brand {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.yt-dlg-badge {
+  align-items: center;
+  background: #ff0033;
+  border-radius: 8px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 700;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+.yt-dlg-brand-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.yt-dlg-red {
+  color: #ff0033;
+}
+
+.yt-dlg-brand-sub {
+  color: #a1a1aa;
+  font-size: 11px;
+}
+
+.yt-dlg-close {
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 8px;
+}
+
+.yt-dlg-close:hover {
+  color: #fff;
+}
+
+.yt-dlg-media {
+  align-items: center;
+  background: #1c1c20;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+}
+
+.yt-dlg-thumb {
+  border-radius: 6px;
+  height: 44px;
+  object-fit: cover;
+  width: 78px;
+}
+
+.yt-dlg-meta {
+  min-width: 0;
+}
+
+.yt-dlg-title {
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yt-dlg-sub {
+  color: #a1a1aa;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.yt-dlg-seg {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.yt-dlg-seg-btn {
+  background: #1c1c20;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #a1a1aa;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+}
+
+.yt-dlg-seg-btn.is-active {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.yt-dlg-section-head {
+  display: flex;
+  font-size: 11px;
+  font-weight: 600;
+  justify-content: space-between;
+}
+
+.yt-dlg-muted {
+  color: #a1a1aa;
+  font-weight: 400;
+}
+
+.yt-dlg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 175px;
+  overflow-y: auto;
+}
+
+.yt-dlg-skeleton {
+  color: #a1a1aa;
+  font-size: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.yt-dlg-row {
+  align-items: center;
+  background: #1c1c20;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #f4f4f5;
+  cursor: pointer;
+  display: flex;
+  font-size: 12px;
+  font-weight: 600;
+  justify-content: space-between;
+  padding: 7px 10px;
+}
+
+.yt-dlg-row.is-selected {
+  background: rgba(255, 0, 51, 0.12);
+  border-color: #ff0033;
+}
+
+.yt-dlg-grid2 {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.yt-dlg-label {
+  color: #a1a1aa;
+  display: block;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.yt-dlg-select,
+.yt-dlg-input {
+  background: #1c1c20;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #f4f4f5;
+  font-size: 12px;
+  padding: 6px 8px;
+  width: 100%;
+}
+
+.yt-dlg-dest {
+  color: #e4e4e7;
+  font-size: 12px;
+  padding: 6px 0;
+}
+
+.yt-dlg-adv-toggle {
+  align-items: center;
+  background: #1c1c20;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #e4e4e7;
+  cursor: pointer;
+  display: flex;
+  font-size: 12px;
+  justify-content: space-between;
+  padding: 7px 10px;
+}
+
+.yt-dlg-adv-box {
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+}
+
+.yt-dlg-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.yt-dlg-check {
+  align-items: center;
+  color: #d4d4d8;
+  cursor: pointer;
+  display: flex;
+  font-size: 12px;
+  gap: 7px;
+}
+
+.yt-dlg-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.yt-dlg-cancel {
+  background: #27272a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #e4e4e7;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 14px;
+}
+
+.yt-dlg-submit {
+  background: #ff0033;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 9px 14px;
+}
+
+.yt-dlg-submit:hover {
+  background: #e6002e;
+}

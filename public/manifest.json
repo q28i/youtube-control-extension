@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Control & Downloader",
+  "version": "1.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu0M+GwWh9xEh2UhwVaCWdg7vLe4ZgaFQRF1+C/1/82K3IKl1KJ6s1mC2x1+R7hMoxDYjE7ToDcT8SOtMMsD3/cmOq+nYGACaESzqu76g1l2ee7HRwJQaDjsJ5r5yQJJUJgEfJjfLIK+0DHff2U0vERjjZZxbivNB/qu0fx60ZqtoyH+R0QKyymu9Xtfyx9KSWG+UMF0XC2FxqBhMmXnZWlLW0C4u8DP3y2PUwGqXnBV+GU/31Hw6CnSkbuPvBULhf33AtCNbtaOFa/rORD72bJqIWHBB/xVbjm5XEdwK/xtOx/t4/6unX3Q9vo8/DCKMDAWLEQJZNxgMMiO5Mz95nQIDAQAB",
+  "description": "Premium YouTube playback controls and one-click Video/Audio downloader organized by creator or playlist.",
+  "permissions": [
+    "downloads",
+    "nativeMessaging",
+    "scripting",
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "https://*.googlevideo.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "YouTube Control",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*"
+      ],
+      "js": [
+        "page-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/Tiny5-Regular.ttf"
+      ],
+      "matches": [
+        "https://*.youtube.com/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

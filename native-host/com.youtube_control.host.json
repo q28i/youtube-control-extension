@@ -1,0 +1,10 @@
+﻿{
+    "path":  "C:\\Users\\Rift\\Documents\\Antigravity ide\\youtube-control-extension\\native-host\\yt_control_host.bat",
+    "description":  "YouTube Control local yt-dlp downloader host",
+    "name":  "com.youtube_control.host",
+    "allowed_origins":  [
+                            "chrome-extension://cbhdekpkhhfagnebadnhmbdnfeadbfoj/",
+                            "chrome-extension://ebikgkikmmddgaghihfknanpehggkgpb/"
+                        ],
+    "type":  "stdio"
+}
