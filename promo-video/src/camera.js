@@ -1,5 +1,5 @@
-// 3D Kinetic Camera Rig for HyperFrames + GSAP
-window.createCameraRig = function createCameraRig(selector) {
+// V3 Kinetic Camera Rig: Continuous Curved Trajectories, Velocity-Linked Banking & Motion Blur
+window.createKineticCamera = function createKineticCamera(selector) {
   const el = document.querySelector(selector);
   gsap.set(el, {
     transformStyle: "preserve-3d",
@@ -15,19 +15,70 @@ window.createCameraRig = function createCameraRig(selector) {
 
   return {
     el,
-    moveTo(tl, at, opts) {
+    // ZUP: Brief anticipation + rapid directional launch
+    zup(tl, at, opts) {
       return tl.to(
         el,
         {
           x: opts.x ?? 0,
           y: opts.y ?? 0,
-          z: opts.z ?? 0,
+          scale: opts.scale ?? 1,
           rotationX: opts.rx ?? 0,
           rotationY: opts.ry ?? 0,
           rotationZ: opts.rz ?? 0,
+          duration: opts.duration ?? 0.35,
+          ease: "power3.in",
+        },
+        at,
+      );
+    },
+    // SWOOSH: Continuous curved spatial transition with banking
+    swoosh(tl, at, opts) {
+      return tl.to(
+        el,
+        {
+          x: opts.x ?? 0,
+          y: opts.y ?? 0,
           scale: opts.scale ?? 1,
-          duration: opts.duration ?? 0.6,
-          ease: opts.ease ?? "power3.inOut",
+          rotationX: opts.rx ?? 0,
+          rotationY: opts.ry ?? 0,
+          rotationZ: opts.rz ?? 0,
+          duration: opts.duration ?? 0.55,
+          ease: "power4.inOut",
+        },
+        at,
+      );
+    },
+    // ZAP: Interaction impact impulse + micro-overshoot
+    zap(tl, at, opts) {
+      return tl.to(
+        el,
+        {
+          x: opts.x ?? 0,
+          y: opts.y ?? 0,
+          scale: opts.scale ?? 1,
+          rotationX: opts.rx ?? 0,
+          rotationY: opts.ry ?? 0,
+          rotationZ: opts.rz ?? 0,
+          duration: opts.duration ?? 0.22,
+          ease: "expo.out",
+        },
+        at,
+      );
+    },
+    // SNAP: Precision recovery & crisp framing
+    snap(tl, at, opts) {
+      return tl.to(
+        el,
+        {
+          x: opts.x ?? 0,
+          y: opts.y ?? 0,
+          scale: opts.scale ?? 1,
+          rotationX: opts.rx ?? 0,
+          rotationY: opts.ry ?? 0,
+          rotationZ: opts.rz ?? 0,
+          duration: opts.duration ?? 0.32,
+          ease: "back.out(1.4)",
         },
         at,
       );

@@ -1,7 +1,7 @@
-// 7-Shot, 16-Second (60 FPS) Kinetic Choreography
+// V3 10-Second Kinetic Choreography (ZUP -> SWOOSH -> CLICK -> ZAP -> CURVE -> SNAP -> NEXT)
 window.buildShowcaseTimeline = function buildShowcaseTimeline() {
   const tl = gsap.timeline({ paused: true });
-  const cam = window.createCameraRig("#camera-rig");
+  const cam = window.createKineticCamera("#camera-rig");
   const stageRect = document.querySelector("#browser-frame").getBoundingClientRect();
 
   const centerOf = (sel) => {
@@ -16,55 +16,65 @@ window.buildShowcaseTimeline = function buildShowcaseTimeline() {
   const q1080Pos = centerOf("#q-1080");
   const ctaPos = centerOf("#dl-cta");
 
-  gsap.set("#cursor", { left: stageRect.width * 0.45, top: stageRect.height * 0.58, opacity: 0 });
+  gsap.set("#cursor", { left: stageRect.width * 0.42, top: stageRect.height * 0.62, opacity: 0, scale: 0.9 });
 
-  // Shot 01 (0.0 - 0.9s): Immediate 3D oblique reveal
+  // 0.0 - 0.5s: Immediate oblique product reveal
   tl.fromTo(
     "#camera-rig",
-    { opacity: 0, rotationY: -16, rotationX: 9, rotationZ: -1.5, scale: 0.92, y: 40 },
-    { opacity: 1, rotationY: -12, rotationX: 6, rotationZ: 0, scale: 1.02, y: 0, duration: 0.85, ease: "power4.out" },
+    { opacity: 0, rotationY: -15, rotationX: 8, rotationZ: -1.5, scale: 0.92, y: 30 },
+    { opacity: 1, rotationY: -10, rotationX: 5, rotationZ: 0, scale: 1.02, y: 0, duration: 0.48, ease: "power4.out" },
     0,
   )
-    .to("#scrubber-fill", { width: "42%", duration: 3.2, ease: "none" }, 0.2)
+    .to("#scrubber-fill", { width: "45%", duration: 1.8, ease: "none" }, 0.1)
 
-  // Shot 02 (0.9 - 3.3s): Dolly in & pan toward top-right Download pill
-    .add(cam.moveTo(tl, 0.9, { x: -240, y: 150, scale: 1.38, ry: 11, rx: -5, rz: 1.2, duration: 1.5, ease: "power3.inOut" }))
-    .to("#cursor", { opacity: 1, duration: 0.2 }, 1.6)
-    .to("#cursor", { left: btnPos.left, top: btnPos.top, duration: 1.15, ease: "power3.inOut" }, 1.75)
+  // 0.5 - 1.5s: ZUP + SWOOSH — Curved approach toward top-right Download pill
+    .add(cam.swoosh(tl, 0.45, { x: -250, y: 155, scale: 1.4, ry: 12, rx: -5, rz: 1.6, duration: 0.95 }))
+    .to("#cursor", { opacity: 1, scale: 1, duration: 0.15 }, 0.55)
+    .to("#cursor", { left: btnPos.left - 35, top: btnPos.top + 28, duration: 0.45, ease: "power2.in" }, 0.6)
+    .to("#cursor", { left: btnPos.left, top: btnPos.top, duration: 0.4, ease: "power3.out" }, 1.05)
 
-  // Shot 03 (3.3 - 5.8s): Click & Snap — button compresses, camera whips to center, dialog springs in
-    .to("#yt-btn", { scale: 0.91, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.inOut" }, 3.3)
-    .add(cam.moveTo(tl, 3.4, { x: 0, y: 0, scale: 1.0, ry: 0, rx: 0, rz: 0, duration: 0.55, ease: "expo.out" }))
-    .to("#player-scene", { opacity: 0.16, scale: 0.95, filter: "blur(4px)", duration: 0.45, ease: "power2.out" }, 3.45)
+  // 1.5 - 2.3s: CLICK + ZAP — Button compression, camera whip-snap, configurator springs in
+    .to("#yt-btn", { scale: 0.9, duration: 0.07, yoyo: true, repeat: 1, ease: "power2.inOut" }, 1.48)
+    .add(cam.zap(tl, 1.52, { x: 0, y: 0, scale: 1.03, ry: -3, rx: 2, rz: -0.8, duration: 0.25 }))
+    .add(cam.snap(tl, 1.77, { x: 0, y: 0, scale: 1.0, ry: 0, rx: 0, rz: 0, duration: 0.35 }))
+    .to("#player-scene", { opacity: 0.15, scale: 0.94, filter: "blur(5px)", duration: 0.32, ease: "power2.out" }, 1.55)
     .fromTo(
       "#dialog-card",
-      { opacity: 0, y: 48, scale: 0.92, rotationX: -8 },
-      { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.55, ease: "back.out(1.3)" },
-      3.55,
+      { opacity: 0, y: 52, scale: 0.9, rotationX: -10 },
+      { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.38, ease: "back.out(1.4)" },
+      1.6,
     )
 
-  // Shot 04 (5.8 - 9.7s): Configuration Choreography (Macro Shot on Quality List)
-    .add(cam.moveTo(tl, 5.8, { x: 0, y: 30, scale: 1.24, ry: -7, rx: 4, rz: -1, duration: 0.75, ease: "power3.inOut" }))
-    .to("#cursor", { left: q1080Pos.left, top: q1080Pos.top, duration: 0.85, ease: "power3.inOut" }, 6.3)
-    .to("#q-1080", { scale: 0.975, duration: 0.08, yoyo: true, repeat: 1 }, 7.35)
-    .to("#q-1080", { borderColor: "#ff1e42", backgroundColor: "#1b1216", duration: 0.22 }, 7.45)
+  // 2.3 - 3.4s: SWOOSH — Curved macro sweep toward 1080p · 60fps · MP4
+    .add(cam.swoosh(tl, 2.25, { x: 0, y: 35, scale: 1.26, ry: -8, rx: 4, rz: -1.2, duration: 0.65 }))
+    .to("#cursor", { left: q1080Pos.left + 28, top: q1080Pos.top - 18, duration: 0.35, ease: "power2.in" }, 2.3)
+    .to("#cursor", { left: q1080Pos.left, top: q1080Pos.top, duration: 0.35, ease: "power3.out" }, 2.65)
 
-  // Shot 05 (9.7 - 12.9s): Download Execution — Pan down to Destination & Download CTA
-    .add(cam.moveTo(tl, 9.7, { x: 0, y: -110, scale: 1.28, ry: 5, rx: -3, rz: 0.8, duration: 0.65, ease: "power3.inOut" }))
-    .to("#cursor", { left: ctaPos.left, top: ctaPos.top, duration: 0.8, ease: "power3.inOut" }, 10.1)
-    .to("#dl-cta", { scale: 0.95, duration: 0.09, yoyo: true, repeat: 1 }, 11.1)
-    .to("#cursor", { opacity: 0, duration: 0.2 }, 11.4)
-    .to("#prog-wrap", { opacity: 1, duration: 0.25 }, 11.45)
-    .to("#prog-fill", { width: "100%", duration: 1.35, ease: "power2.inOut" }, 11.6)
+  // 3.4 - 4.2s: ZAP — Quality selection impact
+    .to("#q-1080", { scale: 0.97, duration: 0.07, yoyo: true, repeat: 1 }, 3.1)
+    .to("#q-1080", { borderColor: "#ff1e42", backgroundColor: "#1b1216", duration: 0.16 }, 3.15)
+    .add(cam.zap(tl, 3.12, { x: 0, y: 20, scale: 1.29, ry: -5, rx: 2, rz: 0, duration: 0.22 }))
 
-  // Shot 06 (12.9 - 14.5s): Completion Payoff — Camera levels, Saved in Ctrl+J locks in
-    .add(cam.moveTo(tl, 12.9, { x: 0, y: -40, scale: 1.12, ry: 0, rx: 0, rz: 0, duration: 0.45, ease: "power3.out" }))
-    .fromTo("#status-row", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 13.0)
+  // 4.2 - 5.3s: SWOOSH — Continuous sweep down to Download CTA
+    .add(cam.swoosh(tl, 3.65, { x: 0, y: -115, scale: 1.3, ry: 6, rx: -4, rz: 1.0, duration: 0.65 }))
+    .to("#cursor", { left: ctaPos.left - 24, top: ctaPos.top - 14, duration: 0.32, ease: "power2.in" }, 3.7)
+    .to("#cursor", { left: ctaPos.left, top: ctaPos.top, duration: 0.32, ease: "power3.out" }, 4.02)
 
-  // Shot 07 (14.5 - 16.0s): Closing & Loop — Oblique dolly-out + clean identity lockup
-    .add(cam.moveTo(tl, 14.5, { x: 0, y: 0, scale: 0.92, ry: -14, rx: 8, rz: -1, duration: 0.7, ease: "power3.in" }))
-    .to("#camera-rig", { opacity: 0, duration: 0.45, ease: "power2.in" }, 14.75)
-    .fromTo("#closing-layer", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power4.out" }, 14.95);
+  // 5.3 - 6.2s: CLICK + ZAP — Confirmation click & execution impulse
+    .to("#dl-cta", { scale: 0.94, duration: 0.07, yoyo: true, repeat: 1 }, 4.5)
+    .add(cam.zap(tl, 4.54, { x: 0, y: -60, scale: 1.18, ry: 0, rx: 0, rz: 0, duration: 0.28 }))
+    .to("#cursor", { opacity: 0, scale: 0.85, duration: 0.18 }, 4.75)
+
+  // 6.2 - 7.8s: Condensed progress + SNAP completion
+    .to("#prog-wrap", { opacity: 1, duration: 0.18 }, 4.85)
+    .to("#prog-fill", { width: "100%", duration: 1.4, ease: "power2.inOut" }, 4.95)
+    .add(cam.snap(tl, 6.35, { x: 0, y: -30, scale: 1.1, ry: 0, rx: 0, rz: 0, duration: 0.35 }))
+    .fromTo("#status-row", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 6.45)
+
+  // 7.8 - 10.0s: Completion payoff & seamless loop-ready closing lockup
+    .add(cam.swoosh(tl, 7.75, { x: 0, y: 0, scale: 0.92, ry: -14, rx: 8, rz: -1.2, duration: 0.65 }))
+    .to("#camera-rig", { opacity: 0, duration: 0.35, ease: "power2.in" }, 8.05)
+    .fromTo("#closing-layer", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power4.out" }, 8.35);
 
   return tl;
 };
